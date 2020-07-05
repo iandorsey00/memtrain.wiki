@@ -129,6 +129,95 @@ You'll notice the following things about this CSV:
    * "Hint" is used in Level 2. The hint is displayed below the cue, making it easier for the user to type the correct response.
 3. There are `{{}}` where the responses should be. This is how you tell memtrain where the response goes incomplete sentences. Currently, they are replaced with blanks `_________` when the program runs.
 
+memtrain makes it easy to solve problems related to multiple choice questions. The answer might be obvious because only choice has the correct plurality, but memtrain gets around that by letting you create choice pools with mtags. The answer might be obvious due to the capitalization, but memtrain gets around that by always given each potential response an initial capital letter.
+
 #### Examples of execution by levels
 
 With the spreadsheet above, you would see the following when the program executes.
+
+Level 1 (auto-generated multiple choice questions):
+
+```
+$ python3 memtrain ~/animals.csv
+memtrain 0.1a                                                            Level 1
+
+Animals                                                                  Cue 1/8
+
+      This animal can be dangerous. It is a large carnivore often seen in zoos.
+
+a)    Shark
+b)    Horse
+c)    Lion
+d)    Frog
+
+Enter response: 
+```
+
+Level 2 (recitation with a user-defined hint):
+
+```
+$ python3 memtrain --level 2 ~/animals.csv
+memtrain 0.1a                                                            Level 2
+
+Animals                                                                  Cue 1/8
+
+      _________ make milk.
+
+Hint: Mooo
+
+Enter response: 
+```
+
+Level 3 (recitation without help):
+
+```
+$ python3 memtrain --level 3 ~/animals.csv
+memtrain 0.1a                                                            Level 3
+
+Animals                                                                  Cue 1/8
+
+      You can ride on a _________.
+
+Enter response: 
+```
+
+### Usage
+
+```
+usage: memtrain [-h] [-t TAGS] [-l LEVEL] [-n NQUESTIONS] csvfile
+
+A program for better memory training
+
+positional arguments:
+  csvfile               The CSV file to load
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -t TAGS, --tags TAGS  Study these tags only
+  -l LEVEL, --level LEVEL
+                        Specify which level to study
+  -n NQUESTIONS, --nquestions NQUESTIONS
+                        Set the number of questions for this session
+```
+
+Examples:
+
+```
+$ python3 memtrain --tags 2,3,4,5 --level 2 ~/biology.csv
+```
+```
+$ python3 memtrain --tags 2.1,2.2,2.3 --level 1 --n-questions 40 ~/cbest.csv
+$ python3 memtrain -t 2.1,2.2,2.3 -l 1 -n 40 ~/cbest.csv
+```
+
+Settings specified in CSV files will be overridden by command line settings if they are specified, except for level settings. If a level is disabled in the CSV, it will not run with `-l` or `--level` switches either.
+
+### Options
+
+| Option | Type | Corresponding command line switches | Default value | Description |
+|--------|------|-------------------------------------|---------------|-------------|
+| `level1` | Boolean | `-l`, `--level` | True | For Levels 1 through 3, the lowest level available will be executed in the CSV unless explicitly specified with a command line switch. |
+| `level2` | Boolean | `-l`, `--level` | True | See above. |
+| `level3` | Boolean | `-l`, `--level` | True | See above. |
+| `alias` | Boolean | _none_ | True | For Levels 2 and 3, the first non-ambiguous letters of the response can be entered, and that will be treated as equivalent to the correct answer. |
+| `nquestions` | Integer | `-n`, `--n-questions` | _The number of questions on the spreadsheet_ | Controls the number of questions tested. If greater than the number of questions in the CSV, the questions are duplicated and then added at random until `n-questions` is reached. If less than the number of questions in the CSV, a subset of questions will be selected at random until `n-questions` is reached. |
