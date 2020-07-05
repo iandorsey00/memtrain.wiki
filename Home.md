@@ -15,8 +15,8 @@ It can be most simply described as a flashcard program that runs using user-crea
 
 The objective of memtrain is to help the user learn by memorizing a response to a certain cues.
 
-* **Cues** can be thought of what's on the front of a flashcard. It can also be a question on a test, for example. It's what we want to invoke something that we've memorized. It can also be a vocabulary word, but for reasons we'll see below, definitions are actually better cues for memtrain.
-* **Responses** are what we want to think of when we see an associated cue. Once we've trained ourselves to produce a correct response to a cue, memorization is complete.
+* **Cues** (or less formally _questions_) can be thought of what's on the front of a flashcard. It can also be a question on a test, for example. It's what we want to invoke something that we've memorized. It can also be a vocabulary word, but for reasons we'll see below, definitions are actually better cues for memtrain.
+* **Responses** (or less formally _answers_) are what we want to think of when we see an associated cue. Once we've trained ourselves to produce a correct response to a cue, memorization is complete.
 
 One simple way to learn is by using flashcards or even covering up the response on a vocabulary list and keep trying to recite the response correctly until it becomes second nature. Through enough repetition, even complicated concepts or a large number of concepts can be memorized. But this is often a frustrating and slow process if there are too many things to learn.
 
@@ -26,9 +26,9 @@ memtrain tries to process less frustrating by letting the user gradually become 
 
 | Level | Short description | Longer description |
 |-------|-------------------|--------------------|
-| 1     | Multiple-choice questions | At the first stage of familiarity, the user can pick out the correct choice from a list of responses. |
-| 2     | Typing with a hint | At this stage, the user can produce the correct response with a hint. |
-| 3     | Typing without a hint | At this stage, the user can produce the correct answer without a hint, and has mastered the response to the cue. The response becomes second-nature. |
+| 1     | Multiple-choice questions | At the first stage of familiarity, the user can pick out the correct choice from a list of responses. The user is becoming familiar with the correct response, but it is not second nature yet, and mastery has not yet been attained. |
+| 2     | Recitation with a hint | At this stage, the user can produce the correct response with a hint. |
+| 3     | Recitation without a hint | At this stage, the user can produce the correct answer without a hint, and has mastered the response to the cue. The response becomes second-nature. |
 
 The higher the level, the deeper the knowledge of the response. It requires a deeper understanding to pass a written exam, for example, than a multiple-choice exam.
 
@@ -123,7 +123,7 @@ memtrain now displays whether or not you got the first answer correct on the fir
 You'll notice the following things about this CSV:
 
 1. There is no settings line. It is optional.
-2. There are two more columns: "Mtag" and "Tag." 
+2. There are three more columns: "Hint", "Mtag", and "Tag." 
    * "Mtag" is used for creating pools of multiple-choice responses. For the spreadsheet above, if the response is plural, only plural choices will be offered because all plural response have "plural" mtags and all non-plural responses have "non-plural" mtags.
    * "Tag" is used to be able to quiz yourself on subsets of cues; you can, for example, run `$ python3 memtrain -t Felidae ~/animals.csv` to be tested only on the last two cues. (However, Level 1 will not work properly for that tag, because there are less than four cues for that tag.)
    * "Hint" is used in Level 2. The hint is displayed below the cue, making it easier for the user to type the correct response.
@@ -233,6 +233,62 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 
 #### Example settings rows
 
-* Settings: !level1, !level2, nquestions=25
-* settings: !level3, !alias
+* `Settings: !level1, !level2, nquestions=25`
+* `settings:!level3,!alias`
 
+### Types of lines in CSV files
+
+* **The title row.** The first line of the CSV. The title of the CSV will be specified in the first column of this row. It is mandatory. It must not start with "settings:", regardless of case.
+* **The settings row.** The second line of the CSV. It must start with "settings:" regardless of case. Options follow it, delimited by commas. Since all options must be in the first column of this row, it's also necessary to escape the commas in the column by enclosing it in quotes in the CSV file. This line not case or whitespace-sensitive.
+* **The column header row.** If there is a settings row, it is the third line of the CSV, otherwise it is the second. It has one column that is "Cue" and another column that is response "Response"; these two must be unique. It may also have zero or more of the following columns zero or more times each: "Hint", "Mtag", and "Tag." This column specifies the column indices of the data rows. This row is not case sensitive.
+* **Data rows.** These rows to contain the data for each question as defined by the column header row.
+
+### Column definitions in CSV files for the column header row
+
+| Column name | Number of times permitted to appear in the column header row | Description |
+| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. |
+| Response | Exactly 1 | A response to the cue to be memorized and mastered. It's recommended that responses in memtrain be relatively short. |
+| Hint | Zero or more times | Displayed underneath cues during Level 2 to aid the user with reciting the response. |
+| Mtag | Zero or more times | Tags used for the purpose of creating useful pools of multiple choice questions for Level 1. If specified, only choices with the same mtag(s) will be offered during Level 1 training. |
+| Tag | Zero or more times | Tags used for the purpose of determining what cues will be used for training in a particular session. |
+
+#### Behavior of Hint, Mtag, and Tag by number of times appearing in column header row
+
+##### Hint
+
+| Frequency | Behavior |
+|-----------|----------|
+| Zero times | No hints will be provided in Level 2, making Level 2 exactly the same as Level 3. For this reason, it's recommended to disable Level 2 in the settings row of the CSV if there are no hints: `!level2`. |
+| One time | One hint will be provided in Level 2. |
+| _n_ times | _n_ hints will be provided in Level 2. |
+
+##### Mtag
+
+| Frequency | Behavior |
+|-----------|----------|
+| Zero times | All responses are potential candidates for inclusion in all multiple-choice questions. |
+| One time | For each cue, only responses with the same mtag will be considered as potential candidates for inclusion in all multiple-choice questions. |
+| _n_ times | For each cue, responses of any of its mtags will be considered as potential candidates for inclusion in all multiple-choice questions. |
+
+##### Tag
+
+| Frequency | Behavior |
+|-----------|----------|
+| Zero times | The `-t` or `--tag` command line switch may not be used to specify a subset of cues for training. |
+| One time | This cue will appear if its tag is specified with the `-t` or `--tag` command line switch. |
+| _n_ times | This cue will appear if any of its tag is specified with the `-t` or `--tag` command line switch. |
+
+### Training behavior by level
+
+| Level | Behavior |
+|-------|----------|
+| 1 | A cue is displayed, and the user is prompted with automatically generated multiple-choice questions. |
+| 2 | A cue is displayed, and the user is prompted to enter the exact answer with a hint. |
+| 2 | A cue is displayed, and the user is prompted to enter the exact answer without a hint. |
+
+
+### Potential issues
+
+1. **During Level 1 training, there is an error regarding pop from empty list.** If there aren't enough mtag candidates for a multiple-choice question, memtrain will attempt to select a candidate with any mtag. But it could be there are simply not enough cues for Level 1 multiple-choice training to make sense. Try to have at least four responses for a given mtag. If there are not enough cues in your CSV, consider disabling Level 1.
+
+2. **memtrain can't read my CSV file or a byte from it.** In Python, `csvreader` expects a UTF-8 CSV file by default. You should convert the encoding for your CSV to UTF-8. I get this error sometimes when I use Microsoft Excel to create a CSV file, and it contains an emdash –.
