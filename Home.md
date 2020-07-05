@@ -34,7 +34,7 @@ The higher the level, the deeper the knowledge of the response. It requires a de
 
 ### Who should use memtrain?
 
-memtrain is better for learning responses (i.e., the rear side of flashcards) that are short. It also tries to keep things simple, decides whether or not the users got 
+memtrain is better for learning responses (i.e., the rear side of flashcards) that are short. It also tries to keep things simple, decides whether or not the users got the response wrong. In cases in which this is a bad fit for the user, [Anki](https://apps.ankiweb.net/) may be a good choice.
 
 ### Installation and setup
 
@@ -114,3 +114,10 @@ memtrain now displays whether or not you got the first answer correct on the fir
 | {{}} make milk. | Cows | plural | Ungulates |
 | You can ride on a {{}}. | horse | non-plural | Ungulates |
 | {{}} can fly. | Birds | plural | Aves |
+| A {{}} is green and lives close to the water. | frog | non-plural | Amphibians |
+| {{}} swim in the ocean. | Fishes | plural | Fishes |
+| A {{}} also swims in the ocean and can be dangerous. | shark | non-plural | Fishes |
+| {{}} are smaller than lions, not dangerous, and domesticated. | Cats | plural | Felidae |
+| This animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | non-plural | Felidae |
+
+
