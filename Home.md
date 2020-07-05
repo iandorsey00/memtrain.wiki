@@ -251,6 +251,7 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 | Hint | Zero or more times | Displayed underneath cues during Level 2 to aid the user with reciting the response. |
 | Mtag | Zero or more times | Tags used for the purpose of creating useful pools of multiple choice questions for Level 1. If specified, only choices with the same mtag(s) will be offered during Level 1 training. |
 | Tag | Zero or more times | Tags used for the purpose of determining what cues will be used for training in a particular session. |
+| _User defined_ | Zero or more times | The user may include any number of columns not listed above for their own purposes, but they will be ignored by memtrain. |
 
 #### Behavior of Hint, Mtag, and Tag by number of times appearing in column header row
 
@@ -286,9 +287,37 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 | 2 | A cue is displayed, and the user is prompted to enter the exact answer with a hint. |
 | 2 | A cue is displayed, and the user is prompted to enter the exact answer without a hint. |
 
+### Usage example
+
+For simple CSVs, consider increasing `nquestions` and disabling Level 1 and possibly Level 2. Use the following settings line:
+
+```
+Settings: !level1, !level2, nquestions=25
+```
+
+Aliases may be more useful for small CSVs for which the user wants to learn quick responses.
+
+For more complex CSVs, the default options might suffice, and a settings line won't be needed. In this case, Level 1 training will occur by default. Once mastery of Level 1 is achieved, use the `-l 2` switch to switch to level 2. They can do the same for Level 2.
+
+### After a training session
+
+Once a training session is complete, the total number of cues, number of cues with correct responses, the percentage of cues with correct responses, and the average response time is displayed. An example appears below.
+
+```
+Correct.
+
+memtrain 0.1a                                                            Level 3
+
+Animals
+
+Training session complete.
+
+Correct: 8/8 (100.0%)
+Average response time: 0:00:02.953363
+```
 
 ### Potential issues
 
-1. **During Level 1 training, there is an error regarding pop from empty list.** If there aren't enough mtag candidates for a multiple-choice question, memtrain will attempt to select a candidate with any mtag. But it could be there are simply not enough cues for Level 1 multiple-choice training to make sense. Try to have at least four responses for a given mtag. If there are not enough cues in your CSV, consider disabling Level 1.
+1. **During Level 1 training, there is an error regarding pop from empty list or some multiple choices are identical.** If there aren't enough mtag candidates for a multiple-choice question, memtrain will attempt to select a candidate with any mtag. But it could be there are simply not enough cues for Level 1 multiple-choice training to make sense. Try to have at least four responses for a given mtag. If there are not enough cues in your CSV, consider disabling Level 1. If identical multiple choices appear due to insufficient candidates, they won't be the correct answer.
 
-2. **memtrain can't read my CSV file or a byte from it.** In Python, `csvreader` expects a UTF-8 CSV file by default. You should convert the encoding for your CSV to UTF-8. I get this error sometimes when I use Microsoft Excel to create a CSV file, and it contains an emdash –.
+2. **memtrain can't read my CSV file or a byte from it.** In Python, the [`csv`](https://docs.python.org/3/library/csv.html) module expects a UTF-8 CSV file by default. You should convert the encoding for your CSV to UTF-8. I get this error sometimes when I use Microsoft Excel to create a CSV file, and it contains an emdash –.
