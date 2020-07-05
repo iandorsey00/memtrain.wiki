@@ -25,7 +25,7 @@ One simple way to learn is by using flashcards or even covering up the response 
 memtrain tries to process less frustrating by letting the user gradually become familiar with the desired response.
 
 | Level | Short description | Longer description |
-|:-----:|:-----------------:|:------------------:|
+|-------|-------------------|--------------------|
 | 1     | Multiple-choice questions | At the first stage of familiarity, the user can pick out the correct choice from a list of responses. |
 | 2     | Typing with a hint | At this stage, the user can produce the correct response with a hint. |
 | 3     | Typing without a hint | At this stage, the user can produce the correct answer without a hint, and has mastered the response to the cue. |
@@ -47,7 +47,7 @@ Installation may be supported in a future release.
 Let's say you would like to learn to be able to tell rights from lefts. Such a CSV file in memtrain would look like this.
 
 | Column A | Column B |
-|:--------:|:--------:|
+|----------|----------|
 | Lefts and Rights | |
 | Settings: !level1, !level2, nquestions=25 | |
 | Cue | Response |
