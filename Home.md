@@ -28,7 +28,7 @@ memtrain tries to process less frustrating by letting the user gradually become 
 |-------|-------------------|--------------------|
 | 1     | Multiple-choice questions | At the first stage of familiarity, the user can pick out the correct choice from a list of responses. |
 | 2     | Typing with a hint | At this stage, the user can produce the correct response with a hint. |
-| 3     | Typing without a hint | At this stage, the user can produce the correct answer without a hint, and has mastered the response to the cue. |
+| 3     | Typing without a hint | At this stage, the user can produce the correct answer without a hint, and has mastered the response to the cue. The response becomes second-nature. |
 
 The higher the level, the deeper the knowledge of the response. It requires a deeper understanding to pass a written exam, for example, than a multiple-choice exam.
 
@@ -107,8 +107,8 @@ memtrain now displays whether or not you got the first answer correct on the fir
 
 #### A more complex example
 
-| Column A | Column B | Column C | Column D |
-|----------|----------|----------|----------|
+| Column A | Column B | Column C | Column D | Column E |
+|----------|----------|----------|----------|----------|
 | Animals | |
 | Cue | Response | Hint | Mtag | Tag |
 | {{}} make milk. | Cows | Mooo | plural | Ungulates |
@@ -116,7 +116,7 @@ memtrain now displays whether or not you got the first answer correct on the fir
 | {{}} can fly. | Birds | Tweet | plural | Aves |
 | A {{}} is green and lives close to the water. | frog | Ribbet | non-plural | Amphibians |
 | {{}} swim in the ocean. | Fishes | They swim | plural | Fishes |
-| A {{}} also swims in the ocean and can be dangerous. | shark | You see its dorsal fin protruding through the water surface | non-plural | Fishes |
+| A {{}} also swims in the ocean and can be dangerous. | shark | Dorsal fin | non-plural | Fishes |
 | {{}} are smaller than lions, not dangerous, and domesticated. | Cats | Meow | plural | Felidae |
 | This animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | Roar | non-plural | Felidae |
 
