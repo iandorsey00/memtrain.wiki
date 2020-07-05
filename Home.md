@@ -46,6 +46,8 @@ Installation may be supported in a future release.
 
 Let's say you would like to learn to be able to tell rights from lefts. Such a CSV file in memtrain would look like this.
 
+| Column A | Column B |
+|:--------:|:--------:|
 | Lefts and Rights | |
 | Settings: !level1, !level2, nquestions=25 | |
 | Cue | Response |
