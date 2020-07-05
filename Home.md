@@ -110,14 +110,25 @@ memtrain now displays whether or not you got the first answer correct on the fir
 | Column A | Column B | Column C | Column D |
 |----------|----------|----------|----------|
 | Animals | |
-| Cue | Response | Mtag | Tag |
-| {{}} make milk. | Cows | plural | Ungulates |
-| You can ride on a {{}}. | horse | non-plural | Ungulates |
-| {{}} can fly. | Birds | plural | Aves |
-| A {{}} is green and lives close to the water. | frog | non-plural | Amphibians |
-| {{}} swim in the ocean. | Fishes | plural | Fishes |
-| A {{}} also swims in the ocean and can be dangerous. | shark | non-plural | Fishes |
-| {{}} are smaller than lions, not dangerous, and domesticated. | Cats | plural | Felidae |
-| This animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | non-plural | Felidae |
+| Cue | Response | Hint | Mtag | Tag |
+| {{}} make milk. | Cows | Mooo | plural | Ungulates |
+| You can ride on a {{}}. | horse | Neigh | non-plural | Ungulates |
+| {{}} can fly. | Birds | Tweet | plural | Aves |
+| A {{}} is green and lives close to the water. | frog | Ribbet | non-plural | Amphibians |
+| {{}} swim in the ocean. | Fishes | They swim | plural | Fishes |
+| A {{}} also swims in the ocean and can be dangerous. | shark | You see its dorsal fin protruding through the water surface | non-plural | Fishes |
+| {{}} are smaller than lions, not dangerous, and domesticated. | Cats | Meow | plural | Felidae |
+| This animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | Roar | non-plural | Felidae |
 
+You'll notice the following things about this CSV:
 
+1. There is no settings line. It is optional.
+2. There are two more columns: "Mtag" and "Tag." 
+   * "Mtag" is used for creating pools of multiple-choice responses. For the spreadsheet above, if the response is plural, only plural choices will be offered because all plural response have "plural" mtags and all non-plural responses have "non-plural" mtags.
+   * "Tag" is used to be able to quiz yourself on subsets of cues; you can, for example, run `$ python3 memtrain -t Felidae ~/animals.csv` to be tested only on the last two cues. (However, Level 1 will not work properly for that tag, because there are less than four cues for that tag.)
+   * "Hint" is used in Level 2. The hint is displayed below the cue, making it easier for the user to type the correct response.
+3. There are `{{}}` where the responses should be. This is how you tell memtrain where the response goes incomplete sentences. Currently, they are replaced with blanks `_________` when the program runs.
+
+#### Examples of execution by levels
+
+With the spreadsheet above, you would see the following when the program executes.
