@@ -2,7 +2,7 @@
 
 ### About memtrain
 
-See the main [Github page](https://github.com/iandorsey00/memtrain/).
+It can be most simply described as a flashcard program that runs using user-created CSV files. See the main [Github page](https://github.com/iandorsey00/memtrain/).
 
 ### Supported platforms
 
@@ -32,6 +32,10 @@ memtrain tries to process less frustrating by letting the user gradually become 
 
 The higher the level, the deeper the knowledge of the response. It requires a deeper understanding to pass a written exam, for example, than a multiple-choice exam.
 
+### Who should use memtrain?
+
+memtrain is better for learning responses (i.e., the rear side of flashcards) that are short. It also tries to keep things simple, decides whether or not the users got 
+
 ### Installation and setup
 
 Clone the Github repository, and run the program by executing (for example):
@@ -44,6 +48,10 @@ Installation may be supported in a future release.
 
 ### memtrain CSV files
 
+memtrain works by reading from simple and easy-to-customize CSV files, which can be managed as the user wishes.
+
+#### A simple example
+
 Let's say you would like to learn to be able to tell rights from lefts. Such a CSV file in memtrain would look like this.
 
 | Column A | Column B |
@@ -54,4 +62,55 @@ Let's say you would like to learn to be able to tell rights from lefts. Such a C
 | [x]------- | Left |
 | -------[x] | Right |
 
+There are multiple types of rows in memtrain CSVs.
 
+1. Rows that have only one column of data.
+   1a. The title row. It does not begin with "Settings:". It is mandatory.
+   1b. The settings row. It becomes with "Settings:" (the case doesn't matter, and white space doesn't matter either).
+2. Rows with multiple columns of data.
+   2a. The row that contains "cue" and "response" is the header row.
+   2b. Rows below the header row are data rows.
+
+In the settings row, the boolean settings `level1` and `level2` is disabled, so this CSV only allows `level3` (see **Levels of learning** above). Levels 1 and 2 should be disabled if there are less than four responses in a CSV. `nquestions` control the number of times the user is tested on a question.
+
+This is an example of what a training session would look like with this CSV:
+
+```
+$ python3 memtrain ~/left-and-right.csv 
+memtrain 0.1a                                                            Level 3
+
+Left and Right                                                          Cue 1/25
+
+      [x]-------
+
+Enter response: 
+```
+
+The title is displayed for each cue, as well as the program name, version, and level. At the bottom, the user is prompted for a response. You could enter "`Left`," of course, which is the correct answer. But you may also enter "`left`" (case doesn't matter for correctness) and even "`l`", since the `alias` setting is enabled by default.
+
+After the first cue, the screen is cleared and looks like this:
+
+```
+Correct.
+
+memtrain 0.1a                                                            Level 3
+
+Left and Right                                                          Cue 2/25
+Correct so far                                                      1/1 (100.0%)
+
+      -------[x]
+
+Enter response: 
+```
+
+memtrain now displays whether or not you got the first answer correct on the first line. If it is incorrect, the correct answer is given.
+
+#### A more complex example
+
+| Column A | Column B | Column C | Column D |
+|----------|----------|----------|----------|
+| Animals | |
+| Cue | Response | Mtag | Tag |
+| {{}} make milk. | Cows | plural | Ungulates |
+| You can ride on a {{}}. | horse | non-plural | Ungulates |
+| {{}} can fly. | Birds | plural | Aves |
