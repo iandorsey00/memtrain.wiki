@@ -246,6 +246,7 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 ### Column definitions in CSV files for the column header row
 
 | Column name | Number of times permitted to appear in the column header row | Description |
+|-------------|--------------------------------------------------------------|-------------|
 | Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. |
 | Response | Exactly 1 | A response to the cue to be memorized and mastered. It's recommended that responses in memtrain be relatively short. |
 | Hint | Zero or more times | Displayed underneath cues during Level 2 to aid the user with reciting the response. |
