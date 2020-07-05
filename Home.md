@@ -220,4 +220,19 @@ Settings specified in CSV files will be overridden by command line settings if t
 | `level2` | Boolean | `-l`, `--level` | True | See above. |
 | `level3` | Boolean | `-l`, `--level` | True | See above. |
 | `alias` | Boolean | _none_ | True | For Levels 2 and 3, the first non-ambiguous letters of the response can be entered, and that will be treated as equivalent to the correct answer. |
-| `nquestions` | Integer | `-n`, `--n-questions` | _The number of questions on the spreadsheet_ | Controls the number of questions tested. If greater than the number of questions in the CSV, the questions are duplicated and then added at random until `n-questions` is reached. If less than the number of questions in the CSV, a subset of questions will be selected at random until `n-questions` is reached. |
+| `nquestions` | Integer | `-n`, `--n-questions` | _The number of questions on the spreadsheet, specified explicitly with `0`_ | Controls the number of questions tested. If greater than the number of questions in the CSV, the questions are duplicated and then added at random until `n-questions` is reached. If less than the number of questions in the CSV, a subset of questions will be selected at random until `n-questions` is reached. If it is zero, it will be equal to the number questions on the spreadsheet. |
+
+### Option types and controlling options on CSV settings rows
+
+Options are not whitespace or case sensitive. Settings lines in CSVs must start with "settings:" or "Settings:". Following that, separate settings with a comma `,`.
+
+| Option type | Controlling on the CSV settings row |
+|-------------|-------------------------------------|
+| Boolean | To enable a boolean, just specify its option. To disable a boolean, prefix it with a bang `!`. |
+| Integer | To specify an integer, specify the option, then add equals sign `=` followed by the integer value of the option. |
+
+#### Example settings rows
+
+* Settings: !level1, !level2, nquestions=25
+* settings: !level3, !alias
+
