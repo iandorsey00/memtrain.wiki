@@ -177,10 +177,9 @@ Let's look at an example.
 | Column A | Column B | Column C | ... | Column *N* | Column *N + 1* |
 |----------|----------|----------|-----|------------|----------------|
 | IT Security | |
-| Cue | Response | Response 2 | ... | Hint | Hint 2|
+| Cue | Response | Response 2 | ... | Hint | Hint 2 |
 | ... | |
-| {{1}} tend to work as a basic ACL filter. {{2}} are a deeper inspection firewall time that analyzes traffic patterns and data flows.
- | Stateless firewalls | Stateful firewalls | Doesn't have something | Has something |
+| {{1}} tend to work as a basic ACL filter. {{2}} are a deeper inspection firewall time that analyzes traffic patterns and data flows. | Stateless firewalls | Stateful firewalls | Doesn't have something | Has something |
 
 Above, there will be two question interfaces for each of the two responses.
 
@@ -334,12 +333,24 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 
 | Column name | Number of times permitted to appear in the column header row | Description |
 |-------------|--------------------------------------------------------------|-------------|
-| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. For multiple responses, use `{{1}}`, `{{2}}`, and `{{3}}` instead. See *Multiple responses and placements*. |
-| Response | Exactly 1 | A response to the cue to be memorized and mastered. It's recommended that responses in memtrain be relatively short. |
+| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. For multiple responses, use `{{1}}`, `{{2}}`, and `{{3}}` instead. See *Placements greater than 1* below and *Multiple responses and placements*. |
+| Response | Exactly 1 | A response to the cue to be memorized and mastered. It's recommended that responses in memtrain be relatively short. Associated with the cue placeholder `{{}}` (if there is one response) or `{{1}}` (if there are multiple responses). |
+| Synonym | Zero or more times | Other acceptable user input associated with the response. |
 | Hint | Zero or more times | Displayed underneath cues during Level 2 to aid the user with reciting the response. |
 | Mtag | Zero or more times | Tags used for the purpose of creating useful pools of multiple choice questions for Level 1. If specified, only choices with the same mtag(s) will be offered during Level 1 training. |
 | Tag | Zero or more times | Tags used for the purpose of determining what cues will be used for training in a particular session. |
 | _User defined_ | Zero or more times | The user may include any number of columns not listed above for their own purposes, but they will be ignored by memtrain. |
+
+##### Placements greater than 1
+
+| Column name | Number of times permitted to appear in the column header row | Description |
+|-------------|--------------------------------------------------------------|-------------|
+| Response 2 | At most once | A second response for a cue, associated with the cue placeholder `{{2}}` |
+| Synonym 2 | Zero or more times | Other acceptable user input associated with Response 2. |
+| Hint 2 | Zero or more times | A hint associated with Response 2 to be displayed during Level 2. |
+| Response 3 | At most once | A third response for a cue, associated with the cue placeholder `{{3}}` |
+| Synonym 3 | Zero or more times | Other acceptable user input associated with Response 3. |
+| Hint 3 | Zero or more times | A hint associated with Response 3 to be displayed during Level 2. |
 
 #### Behavior of Hint, Mtag, and Tag by number of times appearing in column header row
 
