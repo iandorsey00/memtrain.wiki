@@ -149,7 +149,20 @@ For example, let's say we have a CSV regarding traffic signals.
 | This means caution. | Yellow | ... | Light color |
 | This means go. | Green | ... | Light color |
 
-In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question.
+In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question. Multiple mtag columns are allowed, but all placements for a cue will be assigned the same mtag; Mtag 1, ..., Mtag *N* columns will be ignored. See **Placements: Multiple responses**.
+
+#### Synonyms: User-defined equivalent responses
+
+In some cases, there may be acceptable input for a response that means the same thing as the response. You might also want that input considered correct. For example, you may want an abbreviation also marked correct.
+
+In this case, we would use a synonym. Consider the following CSV:
+
+| Column A | Column B | Column C |
+|----------|----------|----------|
+| Network protocols | |
+| Cue | Response | Synonym |
+| ... | |
+| an application-layer protocol for transmitting hypermedia documents, such as HTML. | Hypertext Transfer Protocol | HTTP |
 
 #### Examples of execution by levels
 
