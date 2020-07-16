@@ -301,7 +301,7 @@ For more complex CSVs, the default options might suffice, and a settings line wo
 
 ### After a training session
 
-Once a training session is complete, the total number of cues, number of cues with correct responses, the percentage of cues with correct responses, and the average response time is displayed. An example appears below.
+Once a training session is complete, the total number of cues, number of cues with correct responses, the percentage of cues with correct responses, and the average response time is displayed. If any responses were given incorrect input, they will also appear. An example appears below.
 
 ```
 Correct.
