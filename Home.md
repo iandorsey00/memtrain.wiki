@@ -352,6 +352,8 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 | Synonym 3 | Zero or more times | Other acceptable user input associated with Response 3. |
 | Hint 3 | Zero or more times | A hint associated with Response 3 to be displayed during Level 2. |
 
+Placements don't apply to tags and mtags. Columns named "Mtag 2" or "Tag 2" would be treated as user-defined columns and ignored.
+
 #### Behavior of Hint, Mtag, and Tag by number of times appearing in column header row
 
 ##### Hint
