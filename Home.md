@@ -130,6 +130,27 @@ You'll notice the following things about this CSV:
 
 memtrain makes it easy to solve problems related to multiple choice questions. It automatically detects the plurality of word and only displays multiple choices of the same plurality to make the answer less obvious. memtrain gets around that by always given each potential response an initial capital letter, so that the answer won't be obvious due to capitalization.
 
+#### Multiple-choice questions and mtags
+
+By default, memtrain selects multiple choices at random for Level 1 in the following way. There are three types of pools, from which there is the potential of running out of choices and depleting the category. From highest preference to lowest:
+
+1. It selects multiple choices from the pool of responses with the same Mtag.
+2. It selects multiple choices from the pool of responses with the same plurality.
+3. It selects multiple choices from the pool of responses with opposite plurality.
+
+For example, let's say we have a CSV regarding traffic signals.
+
+| Column A | Column B | ... | Column *N* |
+|----------|----------|-----|------------|
+| Traffic signals | |
+| Cue | Response | ... | Mtag |
+| ... | |
+| This means stop. | Red | ... | Light color |
+| This means caution. | Yellow | ... | Light color |
+| This means go. | Green | ... | Light color |
+
+In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question.
+
 #### Examples of execution by levels
 
 With the spreadsheet above, you would see the following when the program executes.
