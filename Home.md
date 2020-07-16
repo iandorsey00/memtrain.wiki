@@ -107,29 +107,28 @@ memtrain now displays whether or not you got the first answer correct on the fir
 
 #### A more complex example
 
-| Column A | Column B | Column C | Column D | Column E |
-|----------|----------|----------|----------|----------|
+| Column A | Column B | Column C | Column D |
+|----------|----------|----------|----------|
 | Animals | |
-| Cue | Response | Hint | Mtag | Tag |
-| {{}} make milk. | Cows | Mooo | plural | Ungulates |
-| You can ride on a {{}}. | horse | Neigh | non-plural | Ungulates |
+| Cue | Response | Hint | Tag |
+| {{}} make milk. | Cows | Mooo | Ungulates |
+| You can ride on a {{}}. | horse | Neigh | Ungulates |
 | {{}} can fly. | Birds | Tweet | plural | Aves |
-| A {{}} is green and lives close to the water. | frog | Ribbet | non-plural | Amphibians |
-| {{}} swim in the ocean. | Fishes | They swim | plural | Fishes |
-| A {{}} also swims in the ocean and can be dangerous. | shark | Dorsal fin | non-plural | Fishes |
-| {{}} are smaller than lions, not dangerous, and domesticated. | Cats | Meow | plural | Felidae |
-| This animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | Roar | non-plural | Felidae |
+| A {{}} is green and lives close to the water. | frog | Ribbet | Amphibians |
+| {{}} swim in the ocean. | Fishes | They swim | Fishes |
+| A {{}} also swims in the ocean and can be dangerous. | shark | Dorsal fin | Fishes |
+| {{}} are smaller than lions, not dangerous, and domesticated. | Cats | Meow | Felidae |
+| This animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | Roar | Felidae |
 
 You'll notice the following things about this CSV:
 
 1. There is no settings line. It is optional.
-2. There are three more columns: "Hint", "Mtag", and "Tag." 
-   * "Mtag" is used for creating pools of multiple-choice responses. For the spreadsheet above, if the response is plural, only plural choices will be offered because all plural response have "plural" mtags and all non-plural responses have "non-plural" mtags.
+2. There are two more columns: "Hint" and "Tag." 
    * "Tag" is used to be able to quiz yourself on subsets of cues; you can, for example, run `$ python3 memtrain -t Felidae ~/animals.csv` to be tested only on the last two cues. (However, Level 1 will not work properly for that tag, because there are less than four cues for that tag.)
    * "Hint" is used in Level 2. The hint is displayed below the cue, making it easier for the user to type the correct response.
 3. There are `{{}}` where the responses should be. This is how you tell memtrain where the response goes incomplete sentences. Currently, they are replaced with blanks `_________` when the program runs.
 
-memtrain makes it easy to solve problems related to multiple choice questions. The answer might be obvious because only choice has the correct plurality, but memtrain gets around that by letting you create choice pools with mtags. The answer might be obvious due to the capitalization, but memtrain gets around that by always given each potential response an initial capital letter.
+memtrain makes it easy to solve problems related to multiple choice questions. It automatically detects the plurality of word and only displays multiple choices of the same plurality to make the answer less obvious. memtrain gets around that by always given each potential response an initial capital letter, so that the answer won't be obvious due to capitalization.
 
 #### Examples of execution by levels
 
