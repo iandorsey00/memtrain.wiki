@@ -162,7 +162,9 @@ In this case, we would use a synonym. Consider the following CSV:
 | Network protocols | |
 | Cue | Response | Synonym |
 | ... | |
-| an application-layer protocol for transmitting hypermedia documents, such as HTML. | Hypertext Transfer Protocol | HTTP |
+| An application-layer protocol for transmitting hypermedia documents, such as HTML. | Hypertext Transfer Protocol | HTTP |
+
+For the cue shown above, either "Hypertext Transfer Protocol" or "HTTP" would be considered correct, with "Hypertext Transfer Protocol" being considered the default response. If a synonym is entered, the default response and other synonyms (if any) are shown above the next question; if a default response is entered, its synonyms (if any) are displayed above the next question.
 
 #### Examples of execution by levels
 
