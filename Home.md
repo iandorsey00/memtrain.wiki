@@ -77,9 +77,9 @@ This is an example of what a training session would look like with this CSV:
 
 ```
 $ python3 memtrain ~/left-and-right.csv 
-memtrain 0.1a                                                            Level 3
+memtrain 0.2a                                                            Level 3
 
-Left and Right                                                          Cue 1/25
+Lefts and Rights                                                   Response 1/25
 
       [x]-------
 
@@ -166,6 +166,8 @@ In this case, we would use a synonym. Consider the following CSV:
 
 For the cue shown above, either "Hypertext Transfer Protocol" or "HTTP" would be considered correct, with "Hypertext Transfer Protocol" being considered the default response. If a synonym is entered, the default response and other synonyms (if any) are shown above the next question; if a default response is entered, its synonyms (if any) are displayed above the next question. Multiple synonyms are allowed, you may have any number of columns named "Synonym."
 
+If you use synonyms for abbreviations, it's recommended that you are consistent with keeping expanded versions in one column and abbreviations, acronyms, etc. in another. If you were to have "Hypertext Transfer Protocol" as one response and "HTTP" as another, for example, they will be treated as different responses in memtrain, and a question might have one choice for "Hypertext Transfer Protocol" and another for "HTTP." Unfortunately, only one of them would be considered correct. For the same reason, you might wish to use only one word for responses per meaning/word sense in a CSV, using synonym columns as necessary.
+
 #### Multiple responses and placements
 
 In cases for which responses can't be placed into multiple cues, it's possible to have multiple responses for a cue. In order to create a second response for a cue, create a CSV column named "Response 2." You can also create a "Response 3" column for a third response. The number in front of "Response" is referred to as the *placement*; the "Response" column has an implied placement of 1. A column titled "Response 1" would be ignored. Also, columns with placements higher than 3 will be ignored. There can only be one response column for each placement. A placement, however, can have multiple synonyms. See below.
@@ -239,6 +241,8 @@ d)    Frog
 Enter response: 
 ```
 
+Enter the letter associated with the response.
+
 Level 2 (recitation with a user-defined hint):
 
 ```
@@ -266,6 +270,8 @@ Animals                                                                  Cue 1/8
 
 Enter response: 
 ```
+
+Enter the response for Levels 2 and 3. When determining correctness of user input, case, hyphens, and whitespace are disregarded. For the response "Brute-force attack," for example, "BRUTE-FORCE ATTACK" and "bruteforceattack" would both be considered correct.
 
 ### Usage
 
@@ -386,7 +392,7 @@ Placements don't apply to tags and mtags. Columns named "Mtag 2" or "Tag 2" woul
 |-------|----------|
 | 1 | A cue is displayed, and the user is prompted with automatically generated multiple-choice questions. |
 | 2 | A cue is displayed, and the user is prompted to enter the exact answer with a hint. |
-| 2 | A cue is displayed, and the user is prompted to enter the exact answer without a hint. |
+| 3 | A cue is displayed, and the user is prompted to enter the exact answer without a hint. |
 
 ### Usage example
 
