@@ -149,7 +149,7 @@ For example, let's say we have a CSV regarding traffic signals.
 | This means caution. | Yellow | ... | Light color |
 | This means go. | Green | ... | Light color |
 
-In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question. Multiple mtag columns are allowed, but all placements for a cue will be assigned the same mtag; Mtag 1, ..., Mtag *N* columns will be ignored. See **Placements: Multiple responses**.
+In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question. Multiple mtag columns are allowed, but all placements for a cue will be assigned the same mtag; Mtag 1, ..., Mtag *N* columns will be ignored. See **Multiple responses and placements**.
 
 #### Synonyms: User-defined equivalent responses
 
@@ -159,12 +159,64 @@ In this case, we would use a synonym. Consider the following CSV:
 
 | Column A | Column B | Column C |
 |----------|----------|----------|
-| Network protocols | |
+| Network Protocols | |
 | Cue | Response | Synonym |
 | ... | |
 | An application-layer protocol for transmitting hypermedia documents, such as HTML. | Hypertext Transfer Protocol | HTTP |
 
-For the cue shown above, either "Hypertext Transfer Protocol" or "HTTP" would be considered correct, with "Hypertext Transfer Protocol" being considered the default response. If a synonym is entered, the default response and other synonyms (if any) are shown above the next question; if a default response is entered, its synonyms (if any) are displayed above the next question.
+For the cue shown above, either "Hypertext Transfer Protocol" or "HTTP" would be considered correct, with "Hypertext Transfer Protocol" being considered the default response. If a synonym is entered, the default response and other synonyms (if any) are shown above the next question; if a default response is entered, its synonyms (if any) are displayed above the next question. Multiple synonyms are allowed, you may have any number of columns named "Synonym."
+
+#### Multiple responses and placements
+
+In cases for which responses can't be placed into multiple cues, it's possible to have multiple responses for a cue. In order to create a second response for a cue, create a CSV column named "Response 2." You can also create a "Response 3" column for a third response. The number in front of "Response" is referred to as the *placement*; the "Response" column has an implied placement of 1. A column titled "Response 1" would be ignored. Also, columns with placements higher than 3 will be ignored. There can only be one response column for each placement. A placement, however, can have multiple synonyms. See below.
+
+Placements also apply to synonyms and hints. Once you've created a "Response 2" column, you are able to create any number of "Synonym 2" and "Hint 2" columns; they will all be associated with the "Response 2" column. The same goes with "Response 3."
+
+Let's look at an example.
+
+| Column A | Column B | Column C | ... | Column *N* | Column *N + 1* |
+|----------|----------|----------|-----|------------|----------------|
+| IT Security | |
+| Cue | Response | Response 2 | ... | Hint | Hint 2|
+| ... | |
+| {{1}} tend to work as a basic ACL filter. {{2}} are a deeper inspection firewall time that analyzes traffic patterns and data flows.
+ | Stateless firewalls | Stateful firewalls | Doesn't have something | Has something |
+
+Above, there will be two question interfaces for each of the two responses.
+
+The question interface for placement 1 will be as follows:
+
+```
+memtrain 0.2a                                                            Level 2
+
+IT Security                                                       Response  2/37
+Correct so far                                                     1/36 (100.0%)
+
+      ___(1)___ tend to work as a basic ACL filter. _________ are a deeper
+      inspection firewall time that analyzes traffic patterns and data flows.
+
+Hint: Doesn't have something
+
+Enter response: 
+```
+
+The question interface for placement 1 will be as follows:
+
+```
+memtrain 0.2a                                                            Level 2
+
+IT Security                                                       Response 37/37
+Correct so far                                                    36/36 (100.0%)
+
+      _________ tend to work as a basic ACL filter. ___(2)___ are a deeper
+      inspection firewall time that analyzes traffic patterns and data flows.
+
+Hint: Has something
+
+Enter response: 
+```
+
+In each situation, you would give the response associated with the blank with the placement inside. Numbers only appear in blanks that have multiple responses (in a correct configuration). Otherwise, blanks would not have any numbers. Multiple blanks with no numbers (or the same number) will have the same responses for all of them.
 
 #### Examples of execution by levels
 
@@ -282,7 +334,7 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 
 | Column name | Number of times permitted to appear in the column header row | Description |
 |-------------|--------------------------------------------------------------|-------------|
-| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. |
+| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. For multiple responses, use `{{1}}`, `{{2}}`, and `{{3}}` instead. See *Multiple responses and placements*. |
 | Response | Exactly 1 | A response to the cue to be memorized and mastered. It's recommended that responses in memtrain be relatively short. |
 | Hint | Zero or more times | Displayed underneath cues during Level 2 to aid the user with reciting the response. |
 | Mtag | Zero or more times | Tags used for the purpose of creating useful pools of multiple choice questions for Level 1. If specified, only choices with the same mtag(s) will be offered during Level 1 training. |
