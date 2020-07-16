@@ -179,7 +179,7 @@ Let's look at an example.
 | IT Security | |
 | Cue | Response | Response 2 | ... | Hint | Hint 2 |
 | ... | |
-| {{1}} tend to work as a basic ACL filter. {{2}} are a deeper inspection firewall time that analyzes traffic patterns and data flows. | Stateless firewalls | Stateful firewalls | Doesn't have something | Has something |
+| {{1}} tend to work as a basic ACL filter. {{2}} are a deeper inspection firewall time that analyzes traffic patterns and data flows. | Stateless firewalls | Stateful firewalls | ... | Doesn't have something | Has something |
 
 Above, there will be two question interfaces for each of the two responses.
 
@@ -199,7 +199,7 @@ Hint: Doesn't have something
 Enter response: 
 ```
 
-The question interface for placement 1 will be as follows:
+The question interface for placement 2 will be as follows:
 
 ```
 memtrain 0.2a                                                            Level 2
