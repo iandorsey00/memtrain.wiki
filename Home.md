@@ -86,7 +86,7 @@ Lefts and Rights                                                   Response 1/25
 Enter response: 
 ```
 
-The title is displayed for each cue, as well as the program name, version, and level. At the bottom, the user is prompted for a response. You could enter "`Left`," of course, which is the correct answer. But you may also enter "`left`" (case doesn't matter for correctness) and even "`l`", since the `l` is a synonym for "Left."
+The title is displayed for each cue, as well as the program name, version, and level. At the bottom, the user is prompted for a response. You could enter "`Left`," of course, which is the correct answer. But you may also enter "`left`" (case doesn't matter for correctness) and even "`l`", since "`l`" is a synonym for "Left." See **Synonyms: User-defined equivalent responses**.
 
 After the first cue, the screen is cleared and looks like this:
 
