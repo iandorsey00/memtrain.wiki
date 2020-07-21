@@ -54,13 +54,13 @@ memtrain works by reading from simple and easy-to-customize CSV files, which can
 
 Let's say you would like to learn to be able to tell rights from lefts. Such a CSV file in memtrain would look like this.
 
-| Column A | Column B |
-|----------|----------|
-| Lefts and Rights | |
-| Settings: !level1, !level2, nquestions=25 | |
-| Cue | Response |
-| [x]------- | Left |
-| -------[x] | Right |
+| Column A | Column B | Column C |
+|----------|----------|----------|
+| Lefts and Rights | | |
+| Settings: !level1, !level2, nquestions=25 | | |
+| Cue | Response | Synonym |
+| [x]------- | Left | l |
+| -------[x] | Right | r |
 
 There are multiple types of rows in memtrain CSVs.
 
@@ -86,14 +86,15 @@ Lefts and Rights                                                   Response 1/25
 Enter response: 
 ```
 
-The title is displayed for each cue, as well as the program name, version, and level. At the bottom, the user is prompted for a response. You could enter "`Left`," of course, which is the correct answer. But you may also enter "`left`" (case doesn't matter for correctness) and even "`l`", since the `alias` setting is enabled by default.
+The title is displayed for each cue, as well as the program name, version, and level. At the bottom, the user is prompted for a response. You could enter "`Left`," of course, which is the correct answer. But you may also enter "`left`" (case doesn't matter for correctness) and even "`l`", since the `l` is a synonym for "Left."
 
 After the first cue, the screen is cleared and looks like this:
 
 ```
 Correct.
+Other acceptable responses: l
 
-memtrain 0.1a                                                            Level 3
+memtrain 0.2a                                                            Level 3
 
 Left and Right                                                          Cue 2/25
 Correct so far                                                      1/1 (100.0%)
@@ -311,7 +312,6 @@ Settings specified in CSV files will be overridden by command line settings if t
 | `level1` | Boolean | `-l`, `--level` | True | For Levels 1 through 3, the lowest level available will be executed in the CSV unless explicitly specified with a command line switch. |
 | `level2` | Boolean | `-l`, `--level` | True | See above. |
 | `level3` | Boolean | `-l`, `--level` | True | See above. |
-| `alias` | Boolean | _none_ | True | For Levels 2 and 3, the first non-ambiguous letters of the response can be entered, and that will be treated as equivalent to the correct answer. |
 | `nquestions` | Integer | `-n`, `--n-questions` | _The number of questions on the spreadsheet, specified explicitly with `0`_ | Controls the number of questions tested. If greater than the number of questions in the CSV, the questions are duplicated and then added at random until `n-questions` is reached. If less than the number of questions in the CSV, a subset of questions will be selected at random until `n-questions` is reached. If it is zero, it will be equal to the number questions on the spreadsheet. |
 
 ### Option types and controlling options on CSV settings rows
@@ -326,7 +326,7 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 #### Example settings rows
 
 * `Settings: !level1, !level2, nquestions=25`
-* `settings:!level3,!alias`
+* `settings:!level3
 
 ### Types of lines in CSV files
 
@@ -402,7 +402,7 @@ For simple CSVs, consider increasing `nquestions` and disabling Level 1 and poss
 Settings: !level1, !level2, nquestions=25
 ```
 
-Aliases may be more useful for small CSVs for which the user wants to learn quick responses.
+Synonyms composed of a single letter may be useful for small CSVs for which the user wants to learn quick responses.
 
 For more complex CSVs, the default options might suffice, and a settings line won't be needed. In this case, Level 1 training will occur by default. Once mastery of Level 1 is achieved, use the `-l 2` switch to switch to level 2. They can do the same for Level 2.
 
