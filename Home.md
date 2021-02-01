@@ -22,7 +22,7 @@ One simple way to learn is by using flashcards or even covering up the response 
 
 #### Levels of learning
 
-memtrain tries to process less frustrating by letting the user gradually become familiar with the desired response.
+memtrain tries to make the learning process less frustrating by letting the user gradually become familiar with the desired response.
 
 | Level | Short description | Longer description |
 |-------|-------------------|--------------------|
