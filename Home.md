@@ -119,7 +119,7 @@ memtrain now displays whether or not you got the first answer correct on the fir
 | {{}} swim in the ocean. | Fishes | They swim | Fishes |
 | A {{}} also swims in the ocean and can be dangerous. | shark | Dorsal fin | Fishes |
 | {{}} are smaller than lions, not dangerous, and domesticated. | Cats | Meow | Felidae |
-| This animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | Roar | Felidae |
+| This land animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | Roar | Felidae |
 
 You'll notice the following things about this CSV:
 
@@ -232,7 +232,8 @@ memtrain 0.1a                                                            Level 1
 
 Animals                                                                  Cue 1/8
 
-      This animal can be dangerous. It is a large carnivore often seen in zoos.
+      This land animal can be dangerous. It is a large carnivore often seen in
+      zoos.
 
 a)    Shark
 b)    Horse
