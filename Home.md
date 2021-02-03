@@ -9,6 +9,12 @@ It can be most simply described as a flashcard program that runs using user-crea
 * Windows Subsystem for Linux
 * Linux
 
+### What you should know regarding memory techniques
+
+This program itself emphasizes memory through practice and repetition, but you should also be aware of certain memory techniques that can make memorization much, much faster than practice alone, including the [major system](https://en.wikipedia.org/wiki/Mnemonic_major_system) for coding numbers to words, [linking](https://en.wikipedia.org/wiki/Mnemonic_link_system) for lists and sequences, the [method of loci](https://en.wikipedia.org/wiki/Method_of_loci), etc. A full discussion is beyond the scope of this documentation, but [listtrain](https://github.com/iandorsey00/listtrain) (currently in development) is based on the link system.
+
+I also recommend [The Memory Book](https://www.goodreads.com/book/show/349426.The_Memory_Book) by Harry Lorayne & Jerry Lucas.
+
 ### Goals and key concepts
 
 #### Cue and response pairs
