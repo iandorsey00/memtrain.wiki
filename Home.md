@@ -42,21 +42,15 @@ The higher the level, the deeper the knowledge of the response. It requires a de
 
 memtrain is better for learning responses (i.e., the rear side of flashcards) that are short. It also tries to keep things simple, decides whether or not the users got the response wrong. In cases in which this is a bad fit for the user, [Anki](https://apps.ankiweb.net/) may be a good choice.
 
-### Installation and setup
+### Understanding memtrain
 
-Clone the Github repository, and run the program by executing (for example):
+The content below is designed to give users a relatively low-level understanding of memtrain itself. For setup and installation, see Setup and installation. For information about the GUI, see GUI.
 
-```
-$ python3 memtrain -h
-```
-
-Installation may be supported in a future release.
-
-### memtrain CSV files
+#### memtrain CSV files
 
 memtrain works by reading from simple and easy-to-customize CSV files, which can be managed as the user wishes.
 
-#### A simple example
+##### A simple example
 
 Let's say you would like to learn to be able to tell rights from lefts. Such a CSV file in memtrain would look like this.
 
@@ -112,7 +106,7 @@ Enter response:
 
 memtrain now displays whether or not you got the first answer correct on the first line. If it is incorrect, the correct answer is given.
 
-#### A more complex example
+##### A more complex example
 
 | Column A | Column B | Column C | Column D |
 |----------|----------|----------|----------|
@@ -137,7 +131,7 @@ You'll notice the following things about this CSV:
 
 memtrain makes it easy to solve problems related to multiple choice questions. It automatically detects the plurality of word and only displays multiple choices of the same plurality to make the answer less obvious. memtrain gets around that by always given each potential response an initial capital letter, so that the answer won't be obvious due to capitalization.
 
-#### Multiple-choice questions and mtags
+##### Multiple-choice questions and mtags
 
 By default, memtrain selects multiple choices at random for Level 1 in the following way. There are three types of pools, from which there is the potential of running out of choices and depleting the category. From highest preference to lowest:
 
@@ -158,7 +152,7 @@ For example, let's say we have a CSV regarding traffic signals.
 
 In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question. Multiple mtag columns are allowed, but all placements for a cue will be assigned the same mtag; Mtag 1, ..., Mtag *N* columns will be ignored. See [Multiple responses and placements](#multiple-responses-and-placements).
 
-#### Synonyms: User-defined equivalent responses
+##### Synonyms: User-defined equivalent responses
 
 In some cases, there may be acceptable input for a response that means the same thing as the response. You might also want that input considered correct. For example, you may want an abbreviation also marked correct.
 
@@ -175,7 +169,7 @@ For the cue shown above, either "Hypertext Transfer Protocol" or "HTTP" would be
 
 If you use synonyms for abbreviations, it's recommended that you are consistent with keeping expanded versions in one column and abbreviations, acronyms, etc. in another. If you were to have "Hypertext Transfer Protocol" as one response and "HTTP" as another, for example, they will be treated as different responses in memtrain, and a question might have one choice for "Hypertext Transfer Protocol" and another for "HTTP." Unfortunately, only one of them would be considered correct. For the same reason, you might wish to use only one word for responses per meaning/word sense in a CSV, using synonym columns as necessary.
 
-#### Multiple responses and placements
+##### Multiple responses and placements
 
 In cases for which responses can't be placed into multiple cues, it's possible to have multiple responses for a cue. In order to create a second response for a cue, create a CSV column named "Response 2." You can also create a "Response 3" column for a third response. The number in front of "Response" is referred to as the *placement*; the "Response" column has an implied placement of 1. A column titled "Response 1" would be ignored. Also, columns with placements higher than 3 will be ignored. There can only be one response column for each placement. A placement, however, can have multiple synonyms. See below.
 
@@ -226,7 +220,7 @@ Enter response:
 
 In each situation, you would give the response associated with the blank with the placement inside. Numbers only appear in blanks that have multiple responses (in a correct configuration). Otherwise, blanks would not have any numbers. Multiple blanks with no numbers (or the same number) will have the same responses for all of them.
 
-#### Examples of execution by levels
+##### Examples of execution by levels
 
 With the spreadsheet above, you would see the following when the program executes.
 
@@ -281,7 +275,7 @@ Enter response:
 
 Enter the response for Levels 2 and 3. When determining correctness of user input, case, hyphens, and whitespace are disregarded. For the response "Brute-force attack," for example, "BRUTE-FORCE ATTACK" and "bruteforceattack" would both be considered correct.
 
-### Usage
+#### Command line usage
 
 ```
 usage: memtrain [-h] [-t TAGS] [-l LEVEL] [-n NQUESTIONS] csvfile
@@ -312,7 +306,7 @@ $ python3 memtrain -t 2.1,2.2,2.3 -l 1 -n 40 ~/cbest.csv
 
 Settings specified in CSV files will be overridden by command line settings if they are specified, except for level settings. If a level is disabled in the CSV, it will not run with `-l` or `--level` switches either.
 
-### Options
+#### Options
 
 | Option | Type | Corresponding command line switches | Default value | Description |
 |--------|------|-------------------------------------|---------------|-------------|
@@ -321,7 +315,7 @@ Settings specified in CSV files will be overridden by command line settings if t
 | `level3` | Boolean | `-l`, `--level` | True | See above. |
 | `nquestions` | Integer | `-n`, `--n-questions` | _The number of questions on the spreadsheet, specified explicitly with `0`_ | Controls the number of questions tested. If greater than the number of questions in the CSV, the questions are duplicated and then added at random until `n-questions` is reached. If less than the number of questions in the CSV, a subset of questions will be selected at random until `n-questions` is reached. If it is zero, it will be equal to the number questions on the spreadsheet. |
 
-### Option types and controlling options on CSV settings rows
+#### Option types and controlling options on CSV settings rows
 
 Options are not whitespace or case sensitive. Settings lines in CSVs must start with "settings:" or "Settings:". Following that, separate settings with a comma `,`.
 
@@ -330,19 +324,19 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 | Boolean | To enable a boolean, just specify its option. To disable a boolean, prefix it with a bang `!`. |
 | Integer | To specify an integer, specify the option, then add equals sign `=` followed by the integer value of the option. |
 
-#### Example settings rows
+##### Example settings rows
 
 * `Settings: !level1, !level2, nquestions=25`
 * `settings:!level3
 
-### Types of lines in CSV files
+#### Types of lines in CSV files
 
 * **The title row.** The first line of the CSV. The title of the CSV will be specified in the first column of this row. It is mandatory. It must not start with "settings:", regardless of case.
 * **The settings row.** The second line of the CSV. It must start with "settings:" regardless of case. Options follow it, delimited by commas. Since all options must be in the first column of this row, it's also necessary to escape the commas in the column by enclosing it in quotes in the CSV file. This line not case or whitespace-sensitive.
 * **The column header row.** If there is a settings row, it is the third line of the CSV, otherwise it is the second. It has one column that is "Cue" and another column that is response "Response"; these two must be unique. It may also have zero or more of the following columns zero or more times each: "Hint", "Mtag", and "Tag." This column specifies the column indices of the data rows. This row is not case sensitive.
 * **Data rows.** These rows to contain the data for each question as defined by the column header row.
 
-### Column definitions in CSV files for the column header row
+#### Column definitions in CSV files for the column header row
 
 | Column name | Number of times permitted to appear in the column header row | Description |
 |-------------|--------------------------------------------------------------|-------------|
@@ -354,7 +348,7 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 | Tag | Zero or more times | Tags used for the purpose of determining what cues will be used for training in a particular session. |
 | _User defined_ | Zero or more times | The user may include any number of columns not listed above for their own purposes, but they will be ignored by memtrain. |
 
-##### Placements greater than 1
+###### Placements greater than 1
 
 | Column name | Number of times permitted to appear in the column header row | Description |
 |-------------|--------------------------------------------------------------|-------------|
@@ -367,9 +361,9 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 
 Placements don't apply to tags and mtags. Columns named "Mtag 2" or "Tag 2" would be treated as user-defined columns and ignored.
 
-#### Behavior of Hint, Mtag, and Tag by number of times appearing in column header row
+##### Behavior of Hint, Mtag, and Tag by number of times appearing in column header row
 
-##### Hint
+###### Hint
 
 | Frequency | Behavior |
 |-----------|----------|
@@ -377,7 +371,7 @@ Placements don't apply to tags and mtags. Columns named "Mtag 2" or "Tag 2" woul
 | One time | One hint will be provided in Level 2. |
 | _n_ times | _n_ hints will be provided in Level 2. |
 
-##### Mtag
+###### Mtag
 
 | Frequency | Behavior |
 |-----------|----------|
@@ -385,7 +379,7 @@ Placements don't apply to tags and mtags. Columns named "Mtag 2" or "Tag 2" woul
 | One time | For each cue, only responses with the same mtag will be considered as potential candidates for inclusion in all multiple-choice questions. |
 | _n_ times | For each cue, responses of any of its mtags will be considered as potential candidates for inclusion in all multiple-choice questions. |
 
-##### Tag
+###### Tag
 
 | Frequency | Behavior |
 |-----------|----------|
@@ -393,7 +387,7 @@ Placements don't apply to tags and mtags. Columns named "Mtag 2" or "Tag 2" woul
 | One time | This cue will appear if its tag is specified with the `-t` or `--tag` command line switch. |
 | _n_ times | This cue will appear if any of its tag is specified with the `-t` or `--tag` command line switch. |
 
-### Training behavior by level
+#### Training behavior by level
 
 | Level | Behavior |
 |-------|----------|
@@ -401,7 +395,7 @@ Placements don't apply to tags and mtags. Columns named "Mtag 2" or "Tag 2" woul
 | 2 | A cue is displayed, and the user is prompted to enter the exact answer with a hint. |
 | 3 | A cue is displayed, and the user is prompted to enter the exact answer without a hint. |
 
-### Usage example
+#### Usage example
 
 For simple CSVs, consider increasing `nquestions` and disabling Level 1 and possibly Level 2. Use the following settings line:
 
@@ -413,7 +407,7 @@ Synonyms composed of a single letter may be useful for small CSVs for which the 
 
 For more complex CSVs, the default options might suffice, and a settings line won't be needed. In this case, Level 1 training will occur by default. Once mastery of Level 1 is achieved, use the `-l 2` switch to switch to level 2. They can do the same for Level 2.
 
-### After a training session
+#### After a training session
 
 Once a training session is complete, the total number of cues, number of cues with correct responses, the percentage of cues with correct responses, and the average response time is displayed. If any responses were given incorrect input, they will also appear. An example appears below.
 
@@ -430,7 +424,7 @@ Correct: 8/8 (100.0%)
 Average response time: 0:00:02.953363
 ```
 
-### Potential issues
+#### Potential issues
 
 1. **During Level 1 training, there is an error regarding pop from empty list or some multiple choices are identical.** If there aren't enough mtag candidates for a multiple-choice question, memtrain will attempt to select a candidate with any mtag. But it could be there are simply not enough cues for Level 1 multiple-choice training to make sense. Try to have at least four responses for a given mtag. If there are not enough cues in your CSV, consider disabling Level 1. If identical multiple choices appear due to insufficient candidates, they won't be the correct answer.
 
