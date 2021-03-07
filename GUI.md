@@ -28,8 +28,8 @@ In this window, you can adjust:
 
 * **Tags to be included.** You can enter one or more tags to restrict testing to questions with those tags. Zero or more tags can be entered. If you want to enter more than one tag, separate them using only a single comma (do not use a space). For example:
 
- * Felidae
- * Felidae,Amphibians
+    * Felidae
+    * Felidae,Amphibians
 
 The Clear settings button automatically removes all settings. The OK button commits the changes and closes the window.
 
