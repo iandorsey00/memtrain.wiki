@@ -77,7 +77,7 @@ There are multiple types of rows in memtrain CSVs.
    2a. The row that contains "cue" and "response" is the header row.
    2b. Rows below the header row are data rows.
 
-In the settings row, the boolean settings `level1` and `level2` is disabled, so this CSV only allows `level3` (see **Levels of learning** above). Levels 1 and 2 should be disabled if there are less than four responses in a CSV. `nquestions` control the number of times the user is tested on a question.
+In the settings row, the boolean settings `level1` and `level2` is disabled, so this CSV only allows `level3` (see [Levels of learning](#levels-of-learning) above). Levels 1 and 2 should be disabled if there are less than four responses in a CSV. `nquestions` control the number of times the user is tested on a question.
 
 This is an example of what a training session would look like with this CSV:
 
@@ -92,7 +92,7 @@ Lefts and Rights                                                   Response 1/25
 Enter response: 
 ```
 
-The title is displayed for each cue, as well as the program name, version, and level. At the bottom, the user is prompted for a response. You could enter "`Left`," of course, which is the correct answer. But you may also enter "`left`" (case doesn't matter for correctness) and even "`l`", since "`l`" is a synonym for "Left." See **Synonyms: User-defined equivalent responses**.
+The title is displayed for each cue, as well as the program name, version, and level. At the bottom, the user is prompted for a response. You could enter "`Left`," of course, which is the correct answer. But you may also enter "`left`" (case doesn't matter for correctness) and even "`l`", since "`l`" is a synonym for "Left." See [Synonyms: User-defined equivalent responses](#synonyms-user-defined-equivalent-responses).
 
 After the first cue, the screen is cleared and looks like this:
 
@@ -156,7 +156,7 @@ For example, let's say we have a CSV regarding traffic signals.
 | This means caution. | Yellow | ... | Light color |
 | This means go. | Green | ... | Light color |
 
-In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question. Multiple mtag columns are allowed, but all placements for a cue will be assigned the same mtag; Mtag 1, ..., Mtag *N* columns will be ignored. See **Multiple responses and placements**.
+In the example above, when one of the three cues above are shown, the three responses with the mtag "Light color" will be given preference when generating multiple choices to ensure the multiple choices are related to the question. Multiple mtag columns are allowed, but all placements for a cue will be assigned the same mtag; Mtag 1, ..., Mtag *N* columns will be ignored. See [Multiple responses and placements](#multiple-responses-and-placements).
 
 #### Synonyms: User-defined equivalent responses
 
@@ -346,7 +346,7 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 
 | Column name | Number of times permitted to appear in the column header row | Description |
 |-------------|--------------------------------------------------------------|-------------|
-| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. For multiple responses, use `{{1}}`, `{{2}}`, and `{{3}}` instead. See *Placements greater than 1* below and *Multiple responses and placements*. |
+| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. For multiple responses, use `{{1}}`, `{{2}}`, and `{{3}}` instead. See [Placements greater than 1](#placements-greater-than-1) below and [Multiple responses and placements](#multiple-choice-questions-and-mtags). |
 | Response | Exactly 1 | A response to the cue to be memorized and mastered. It's recommended that responses in memtrain be relatively short. Associated with the cue placeholder `{{}}` (if there is one response) or `{{1}}` (if there are multiple responses). |
 | Synonym | Zero or more times | Other acceptable user input associated with the response. |
 | Hint | Zero or more times | Displayed underneath cues during Level 2 to aid the user with reciting the response. |
