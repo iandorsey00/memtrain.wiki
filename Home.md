@@ -2,12 +2,12 @@
 
 ### About memtrain
 
-It can be most simply described as a flashcard program that runs using user-created CSV files. See the main [Github page](https://github.com/iandorsey00/memtrain/).
+It can be most simply described as a memory training program that runs using user-created CSV files. See the main [Github page](https://github.com/iandorsey00/memtrain/).
 
 ### Supported platforms
 
-* Windows Subsystem for Linux
-* Linux
+* Windows
+* This program should run on Linux with minimal changes
 
 ### What you should know regarding memory techniques
 
