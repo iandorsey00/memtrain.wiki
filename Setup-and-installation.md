@@ -67,7 +67,7 @@ First, navigate to the directory in which you want the executable. For example:
 > cd C:/Users/User/Desktop
 ```
 
-_Note that you will still need to set up `PYTHONPATH` in the manner described above. See [PYTHONPATH](#pythonpath)._
+_Note that you will still need to set up `PYTHONPATH` in the manner described above. See [PYTHONPATH](#important-to-be-done-first-setting-pythonpath)._
 
 Now, for the GUI, execute:
 
