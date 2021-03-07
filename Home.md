@@ -122,7 +122,7 @@ memtrain now displays whether or not you got the first answer correct on the fir
 | You can ride on a {{}}. | horse | Neigh | Ungulates |
 | {{}} can fly. | Birds | Tweet | plural | Aves |
 | A {{}} is green and lives close to the water. | frog | Ribbet | Amphibians |
-| {{}} swim in the ocean. | Fishes | They swim | Fishes |
+| {{}} swim in the ocean. | Fish | They swim | Fishes |
 | A {{}} also swims in the ocean and can be dangerous. | shark | Dorsal fin | Fishes |
 | {{}} are smaller than lions, not dangerous, and domesticated. | Cats | Meow | Felidae |
 | This land animal can be dangerous. It is a large carnivore often seen in zoos. | Lion | Roar | Felidae |
