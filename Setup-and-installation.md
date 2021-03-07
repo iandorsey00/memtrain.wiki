@@ -18,7 +18,7 @@ SSH:
 
 ### Important to be done first: Setting PYTHONPATH
 
-Because of the way that memtrain is set up (imports take place across packages), it is necessary to have the `PYTHONPATH` include the directory that memtrain is in. See below for ways set and confirm `PYTHONPATH`.
+Because of the way that memtrain is set up (imports take place across packages), it is necessary to have the `PYTHONPATH` include the directory that memtrain is in. See below for examples on how to set and confirm `PYTHONPATH`.
 
 Windows PowerShell:
 
