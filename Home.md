@@ -4,10 +4,10 @@
 
 It can be most simply described as a memory training program that runs using user-created CSV files. See the main [Github page](https://github.com/iandorsey00/memtrain/).
 
-### Supported platforms
+### Important links
 
-* Windows
-* This program should run on Linux with minimal changes
+* [Setup and installation](setup-and-installation): You may want to read this first
+* [GUI](gui)
 
 ### What you should know regarding memory techniques
 
@@ -44,7 +44,7 @@ memtrain is better for learning responses (i.e., the rear side of flashcards) th
 
 ### Understanding memtrain
 
-The content below is designed to give users a relatively low-level understanding of memtrain itself. For setup and installation, see Setup and installation. For information about the GUI, see GUI.
+The content below is designed to give users a relatively low-level understanding of memtrain itself. For setup and installation, see [Setup and installation](setup-and-installation). For information about the GUI, see [GUI](gui).
 
 #### memtrain CSV files
 
