@@ -23,12 +23,12 @@ Because of the way that memtrain is set up (imports take place across packages),
 Windows PowerShell:
 
 ```
-> $env:PYTHONPATH = 'C:\dev\memtrain'
+> $env:PYTHONPATH = 'C:\path\to\memtrain'
 > Get-ChildItem Env:PYTHONPATH
 
 Name                           Value
 ----                           -----
-PythonPath                     C:\dev\memtrain
+PythonPath                     C:\path\to\memtrain
 ```
 
 bash:
