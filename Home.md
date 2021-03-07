@@ -346,7 +346,7 @@ Options are not whitespace or case sensitive. Settings lines in CSVs must start 
 
 | Column name | Number of times permitted to appear in the column header row | Description |
 |-------------|--------------------------------------------------------------|-------------|
-| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. For multiple responses, use `{{1}}`, `{{2}}`, and `{{3}}` instead. See [Placements greater than 1](#placements-greater-than-1) below and [Multiple responses and placements](#multiple-choice-questions-and-mtags). |
+| Cue | Exactly 1 | Displayed when prompting the user for a response. It optionally contains `{{}}` which specifies where the response should be. By default, this is replaced with a blank `________` when prompting the user. For multiple responses, use `{{1}}`, `{{2}}`, and `{{3}}` instead. See [Placements greater than 1](#placements-greater-than-1) below and [Multiple responses and placements](#multiple-responses-and-placements). |
 | Response | Exactly 1 | A response to the cue to be memorized and mastered. It's recommended that responses in memtrain be relatively short. Associated with the cue placeholder `{{}}` (if there is one response) or `{{1}}` (if there are multiple responses). |
 | Synonym | Zero or more times | Other acceptable user input associated with the response. |
 | Hint | Zero or more times | Displayed underneath cues during Level 2 to aid the user with reciting the response. |
